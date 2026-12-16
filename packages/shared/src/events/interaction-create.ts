@@ -1,6 +1,7 @@
 import { Events, MessageFlags } from "discord.js";
 import type { BotEventModule } from "../types.js";
 import { DevHubDiscordClient } from "../client.js";
+import { logger, modmailLogger } from "../logger/index.js";
 
 export const event: BotEventModule = {
   register(client: DevHubDiscordClient): void {
@@ -19,12 +20,32 @@ export const event: BotEventModule = {
       try {
         await command.execute(interaction);
       } catch (error) {
-        console.error(`Command /${interaction.commandName} failed:`, error);
+        const commandLogger =
+          ["reply", "close", "claim", "transfer", "unclaim"].includes(
+            interaction.commandName,
+          )
+            ? modmailLogger
+            : logger;
+        commandLogger.error("Slash command execution failed.", {
+          commandName: interaction.commandName,
+          error,
+          guildId: interaction.guildId,
+        });
         const content = "The command failed. Please try again later.";
-        if (interaction.replied || interaction.deferred) {
-          await interaction.followUp({ content, flags: MessageFlags.Ephemeral });
-        } else {
-          await interaction.reply({ content, flags: MessageFlags.Ephemeral });
+        try {
+          if (interaction.deferred) {
+            await interaction.editReply({ content });
+          } else if (interaction.replied) {
+            await interaction.followUp({ content, flags: MessageFlags.Ephemeral });
+          } else {
+            await interaction.reply({ content, flags: MessageFlags.Ephemeral });
+          }
+        } catch (responseError) {
+          commandLogger.error("Could not send slash command error response.", {
+            commandName: interaction.commandName,
+            error: responseError,
+            guildId: interaction.guildId,
+          });
         }
       }
     });

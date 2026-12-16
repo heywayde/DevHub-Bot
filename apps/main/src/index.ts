@@ -1,6 +1,7 @@
 import { GatewayIntentBits } from "discord.js";
 import {
   DevHubDiscordClient,
+  createLogger,
   loadCommands,
   loadEvents,
   prisma,
@@ -9,12 +10,16 @@ import {
 import { command as setupCommand } from "@devhub/shared/commands/setup";
 import { event as interactionCreateEvent } from "@devhub/shared/events/interaction-create";
 
+const mainLogger = createLogger("MAIN BOT");
+
 async function start(): Promise<void> {
   const client = new DevHubDiscordClient([
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.MessageContent,
     GatewayIntentBits.DirectMessages,
   ]);
+  requireEnv("SUPPORT_GUILD_ID");
   await loadCommands(
     client,
     [new URL("./commands/", import.meta.url)],
@@ -27,10 +32,10 @@ async function start(): Promise<void> {
   );
 
   await client.login(requireEnv("MAIN_BOT_TOKEN"));
-  console.info("DevHub main bot is online.");
+  mainLogger.success("Bot is online.");
 
   const shutdown = async (signal: string): Promise<void> => {
-    console.info(`Received ${signal}; shutting down the main bot.`);
+    mainLogger.info("Shutting down.", { signal });
     client.destroy();
     await prisma.$disconnect();
   };
@@ -39,6 +44,6 @@ async function start(): Promise<void> {
 }
 
 start().catch((error: unknown) => {
-  console.error("Failed to start the main bot:", error);
+  mainLogger.error("Failed to start the bot.", { error });
   process.exitCode = 1;
 });

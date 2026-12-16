@@ -1,10 +1,17 @@
 import { Events } from "discord.js";
-import type { BotEventModule } from "@devhub/shared";
+import {
+  createLogger,
+  startDevHubPresence,
+  type BotEventModule,
+} from "@devhub/shared";
+
+const logger = createLogger("MODERATION BOT");
 
 export const event: BotEventModule = {
   register(client): void {
     client.once(Events.ClientReady, (readyClient) => {
-      console.info(`Moderation bot logged in as ${readyClient.user.tag}.`);
+      logger.success("Gateway connection ready.", { bot: readyClient.user.tag });
+      startDevHubPresence(client, "moderation");
     });
   },
 };

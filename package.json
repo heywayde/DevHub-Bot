@@ -7,6 +7,13 @@
     "apps/moderation"
   ],
   "scripts": {
+    "dev": "npm run dev:main",
+    "dev:main": "nodemon --watch packages/shared/src --watch apps/main/src --watch config.json --ext ts,json --delay 500ms --exec \"npm run deploy:main && npm run start:main\"",
+    "dev:moderation": "nodemon --watch packages/shared/src --watch apps/moderation/src --watch config.json --ext ts,json --delay 500ms --exec \"npm run deploy:moderation && npm run start:moderation\"",
+    "dev:mod": "npm run dev:moderation",
+    "start": "npm run start:main",
+    "start:main": "npm run start --workspace @devhub/main",
+    "start:moderation": "npm run start --workspace @devhub/moderation",
     "build": "npm run build --workspace @devhub/shared && npm run build --workspace @devhub/main && npm run build --workspace @devhub/moderation",
     "typecheck": "npm run build --workspace @devhub/shared && npm run typecheck --workspace @devhub/shared && npm run typecheck --workspace @devhub/main && npm run typecheck --workspace @devhub/moderation",
     "db:generate": "prisma generate",
@@ -17,6 +24,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.15.30",
+    "nodemon": "^3.1.14",
     "prisma": "^6.19.0",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3"

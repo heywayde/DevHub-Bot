@@ -3,6 +3,22 @@ import { URL } from "node:url";
 import type { BotCommand } from "../types.js";
 import { DevHubDiscordClient } from "../client.js";
 
+async function findCommandFiles(directory: URL): Promise<URL[]> {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const nested = await Promise.all(
+    entries
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => findCommandFiles(new URL(`${entry.name}/`, directory))),
+  );
+  const files = entries
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".js"))
+    .map((entry) => new URL(entry.name, directory));
+
+  return [...files, ...nested.flat()].sort((left, right) =>
+    left.href.localeCompare(right.href),
+  );
+}
+
 export async function loadCommands(
   client: DevHubDiscordClient,
   directories: URL[],
@@ -11,12 +27,7 @@ export async function loadCommands(
   const commands = [...sharedCommands];
 
   for (const directory of directories) {
-    const files = (await readdir(directory))
-      .filter((file) => file.endsWith(".js"))
-      .sort();
-
-    for (const file of files) {
-      const moduleUrl = new URL(file, directory);
+    for (const moduleUrl of await findCommandFiles(directory)) {
       const commandModule: { command?: BotCommand } = await import(moduleUrl.href);
       if (!commandModule.command) {
         throw new Error(`Command module ${moduleUrl.href} must export "command".`);

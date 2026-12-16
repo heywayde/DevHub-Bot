@@ -1,11 +1,14 @@
 import { GatewayIntentBits, REST, Routes } from "discord.js";
 import {
+  createLogger,
   DevHubDiscordClient,
   loadCommands,
   optionalEnv,
   requireEnv,
 } from "@devhub/shared";
 import { command as setupCommand } from "@devhub/shared/commands/setup";
+
+const logger = createLogger("MODERATION BOT");
 
 async function deployCommands(): Promise<void> {
   const client = new DevHubDiscordClient([GatewayIntentBits.Guilds]);
@@ -22,12 +25,13 @@ async function deployCommands(): Promise<void> {
     : Routes.applicationCommands(clientId);
 
   await rest.put(route, { body: commands.map(({ data }) => data.toJSON()) });
-  console.info(
-    `Deployed ${commands.length} moderation-bot command(s)${guildId ? ` to guild ${guildId}` : ""}.`,
-  );
+  logger.success("Slash commands deployed.", {
+    count: commands.length,
+    guildId: guildId ?? "global",
+  });
 }
 
 deployCommands().catch((error: unknown) => {
-  console.error("Failed to deploy moderation-bot commands:", error);
+  logger.error("Slash command deployment failed.", { error });
   process.exitCode = 1;
 });

@@ -1,0 +1,166 @@
+{
+  "modmail": {
+    "categories": [
+      {
+        "key": "moderation",
+        "label": "Moderation",
+        "emoji": "🛡️",
+        "description": "Report a user or appeal a moderation action.",
+        "channelId": "1581632059112300587",
+        "supportRoleId": "1581641511626350683",
+        "issues": [
+          { "key": "user-report", "label": "User Report", "emoji": "🚩", "description": "Report a user or behavior." },
+          { "key": "appeal-action", "label": "Appeal an action", "emoji": "⚖️", "description": "Appeal a moderation action." },
+          { "key": "other", "label": "Other", "emoji": "💬", "description": "Another moderation question." }
+        ]
+      },
+      {
+        "key": "scam-report",
+        "label": "Scam Report",
+        "emoji": "🚨",
+        "description": "Report a scam or suspicious activity.",
+        "channelId": "1581642385853517956",
+        "supportRoleId": "1581641553955397673",
+        "issues": [
+          { "key": "new-scam-report", "label": "New scam report", "emoji": "🧾", "description": "Report a new suspected scam." },
+          { "key": "ongoing-scam", "label": "Ongoing scam", "emoji": "⏳", "description": "Get help with an active scam." },
+          { "key": "other", "label": "Other", "emoji": "💬", "description": "Another scam-related issue." }
+        ]
+      },
+      {
+        "key": "middleman",
+        "label": "Middleman",
+        "emoji": "🤝",
+        "description": "Get help with a middleman request or transaction.",
+        "channelId": "1581642411627647047",
+        "supportRoleId": "1581641575258136676",
+        "issues": [
+          { "key": "request-middleman", "label": "Request a middleman", "emoji": "🧑‍⚖️", "description": "Request help arranging a middleman." },
+          { "key": "existing-transaction", "label": "Existing transaction issue", "emoji": "📦", "description": "Get help with an ongoing transaction." },
+          { "key": "other", "label": "Other", "emoji": "💬", "description": "Another middleman-related issue." }
+        ]
+      },
+      {
+        "key": "marketplace-support",
+        "label": "Marketplace Support",
+        "emoji": "🛒",
+        "description": "Get help with listings, purchases, or payments.",
+        "channelId": "1581642434188812428",
+        "supportRoleId": "1581641607906730089",
+        "issues": [
+          { "key": "listing-support", "label": "Listing support", "emoji": "📋", "description": "Get help with a marketplace listing." },
+          { "key": "purchase-payment", "label": "Purchase/payment", "emoji": "💳", "description": "Get help with a purchase or payment." },
+          { "key": "other", "label": "Other", "emoji": "💬", "description": "Another marketplace issue." }
+        ]
+      },
+      {
+        "key": "staff-report",
+        "label": "Staff Report",
+        "emoji": "📣",
+        "description": "Privately report staff conduct or concerns.",
+        "channelId": "1581642458545127515",
+        "supportRoleId": "1581641609815265351",
+        "issues": [
+          { "key": "staff-conduct", "label": "Staff conduct", "emoji": "🗣️", "description": "Report a concern about staff conduct." },
+          { "key": "abuse-power", "label": "Abuse of power", "emoji": "⚠️", "description": "Report suspected abuse of staff powers." },
+          { "key": "other", "label": "Other", "emoji": "💬", "description": "Another staff-related concern." }
+        ]
+      },
+      {
+        "key": "bot-support",
+        "label": "Bot Support",
+        "emoji": "🤖",
+        "description": "Get help with DevHub bot commands or issues.",
+        "channelId": "1581642476287172729",
+        "supportRoleId": "1581641683043352747",
+        "issues": [
+          { "key": "bug-report", "label": "Bug report", "emoji": "🐛", "description": "Report a bot problem." },
+          { "key": "command-help", "label": "Command help", "emoji": "❔", "description": "Ask how to use a command." },
+          { "key": "other", "label": "Other", "emoji": "💬", "description": "Another bot-related issue." }
+        ]
+      },
+      {
+        "key": "server-support-other",
+        "label": "Server Support/Other",
+        "emoji": "💬",
+        "description": "Get help with server access or another question.",
+        "channelId": "1581642508629446697",
+        "supportRoleId": "1581641675904913429",
+        "issues": [
+          { "key": "server-access", "label": "Server access", "emoji": "🔑", "description": "Get help accessing the server." },
+          { "key": "general-question", "label": "General question", "emoji": "❓", "description": "Ask a general support question." },
+          { "key": "other", "label": "Other", "emoji": "💬", "description": "Another support issue." }
+        ]
+      }
+    ],
+    "moderatorRoleId": "992712228354674698",
+    "categoryId": "1581632001260396575",
+    "logChannelId": "1581632059112300587",
+    "pingRoleIds": ["895568583269175358", "992712228354674698"]
+  },
+  "applications": {
+    "reviewChannelId": "991987149069111296",
+    "reviewerRoleIds": ["992712228354674698", "1581641511626350683"],
+    "roleTracks": [
+      {
+        "key": "scripter",
+        "label": "Scripter",
+        "tierRoleIds": {
+          "beginner": "1582646318537646212",
+          "professional": "1582646392625823856",
+          "advanced": "1582646395523833937"
+        }
+      },
+      {
+        "key": "programmer",
+        "label": "Programmer",
+        "tierRoleIds": {
+          "beginner": null,
+          "professional": null,
+          "advanced": null
+        }
+      },
+      {
+        "key": "builder",
+        "label": "Builder",
+        "tierRoleIds": {
+          "beginner": null,
+          "professional": null,
+          "advanced": null
+        }
+      },
+      {
+        "key": "ui_ux",
+        "label": "UI/UX",
+        "tierRoleIds": {
+          "beginner": null,
+          "professional": null,
+          "advanced": null
+        }
+      },
+      {
+        "key": "video_editor",
+        "label": "Video Editor",
+        "tierRoleIds": {
+          "beginner": null,
+          "professional": null,
+          "advanced": null
+        }
+      },
+      {
+        "key": "modeller",
+        "label": "Modeller",
+        "tierRoleIds": {
+          "beginner": null,
+          "professional": null,
+          "advanced": null
+        }
+      }
+    ]
+  },
+  "posting": {
+    "reviewChannelId": "991987149069111296",
+    "approverRoleIds": ["992712228354674698", "1581641511626350683"],
+    "repostCooldownHours": 24
+  }
+}

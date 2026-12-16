@@ -1,6 +1,7 @@
 import { GatewayIntentBits } from "discord.js";
 import {
   DevHubDiscordClient,
+  createLogger,
   loadCommands,
   loadEvents,
   prisma,
@@ -9,8 +10,14 @@ import {
 import { command as setupCommand } from "@devhub/shared/commands/setup";
 import { event as interactionCreateEvent } from "@devhub/shared/events/interaction-create";
 
+const moderationLogger = createLogger("MODERATION BOT");
+
 async function start(): Promise<void> {
-  const client = new DevHubDiscordClient([GatewayIntentBits.Guilds]);
+  const client = new DevHubDiscordClient([
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMembers,
+    GatewayIntentBits.GuildModeration,
+  ]);
   await loadCommands(
     client,
     [new URL("./commands/", import.meta.url)],
@@ -23,10 +30,10 @@ async function start(): Promise<void> {
   );
 
   await client.login(requireEnv("MOD_BOT_TOKEN"));
-  console.info("DevHub moderation bot is online.");
+  moderationLogger.success("Bot is online.");
 
   const shutdown = async (signal: string): Promise<void> => {
-    console.info(`Received ${signal}; shutting down the moderation bot.`);
+    moderationLogger.info("Shutting down.", { signal });
     client.destroy();
     await prisma.$disconnect();
   };
@@ -35,6 +42,6 @@ async function start(): Promise<void> {
 }
 
 start().catch((error: unknown) => {
-  console.error("Failed to start the moderation bot:", error);
+  moderationLogger.error("Failed to start the bot.", { error });
   process.exitCode = 1;
 });

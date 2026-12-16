@@ -1,0 +1,9 @@
+ALTER TYPE "MarketplaceCategory" ADD VALUE 'ROBLOX_ADVERTISING';
+ALTER TYPE "MarketplaceCategory" ADD VALUE 'INVESTMENT';
+ALTER TYPE "MarketplacePostStatus" ADD VALUE 'PENDING';
+
+ALTER TABLE "MarketplacePost"
+ADD COLUMN "roleCategory" TEXT,
+ADD COLUMN "paymentMethods" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+ADD COLUMN "referenceUrls" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+ADD COLUMN "referenceNames" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];
